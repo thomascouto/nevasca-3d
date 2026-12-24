@@ -6,6 +6,14 @@ Jogo de esqui arcade em 3D: uma capivara, uma montanha sem fim e dois perseguido
 
 Um jogo de navegador no espírito dos jogos casuais de esqui dos anos 90, em 3D e com universo próprio: descer a montanha desviando de obstáculos, disputar provas cronometradas, encaixar manobras e escapar de quem vem atrás. Sem assets externos: tudo é gerado por código.
 
+## Inspiração: SkiFree
+
+A inspiração é o **SkiFree**, de Chris Pirih. A primeira versão, *Ski*, era um jogo em modo texto que Pirih escreveu em Fortran para VAX/VMS quando estudava na University of Puget Sound, a partir do *Skiing* do Atari 2600. Já na Microsoft, Pirih aprendeu a programar para Windows e refez o jogo em C, com o nome *WinSki*. O marketing o rebatizou de SkiFree, e ele saiu em outubro de 1991 no *Microsoft Entertainment Pack 3*.
+
+Ficou famoso pelo Abominável Homem das Neves, que aparece depois dos 2.000 m e devora o esquiador. O código-fonte se perdeu por volta de 1993 e só foi reencontrado em 2005, quando Pirih publicou uma versão de 32 bits em [ski.ihoc.net](https://ski.ihoc.net/).
+
+Nevasca é um projeto independente, sem vínculo com Chris Pirih ou com a Microsoft, e não usa código, arte ou sons do SkiFree. Fontes: [Wikipedia](https://en.wikipedia.org/wiki/SkiFree) e [ski.ihoc.net](https://ski.ihoc.net/).
+
 ## Stack
 
 - TypeScript 7
