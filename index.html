@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Nevasca é um jogo de esqui arcade em 3D no navegador: desça com uma capivara, faça manobras e fuja da avalanche Roncadora e do boneco de neve Granizo."
+    />
+    <meta name="theme-color" content="#4b2c5e" />
+    <title>Nevasca</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234b2c5e'/%3E%3Cpath d='M3 26 13 8l5 9 3-4 8 13z' fill='%23fff6ea'/%3E%3Ccircle cx='24' cy='8' r='3' fill='%23f6b93b'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <canvas id="scene" aria-label="Pista de esqui em 3D"></canvas>
+
+    <div id="hud" hidden>
+      <div class="corner top-left">
+        <div class="readout"><span>Tempo</span><b id="hud-time">0:00,00</b></div>
+        <div class="readout" id="hud-gates-box"><span>Portas</span><b id="hud-gates">0/0</b></div>
+      </div>
+      <div id="hud-mirror" hidden>
+        <div id="hud-threats"></div>
+      </div>
+      <div class="corner bottom-left">
+        <div class="dial"><b id="hud-speed">0</b><span>km/h</span></div>
+        <div class="turbo" id="hud-turbo"><span>Turbo</span><i></i></div>
+      </div>
+      <div class="corner bottom-right">
+        <div class="readout" id="hud-score-box"><span>Pontos</span><b id="hud-score">0</b></div>
+        <div class="readout"><span>Distância</span><b id="hud-distance">0 m</b></div>
+      </div>
+      <p id="hud-notice" role="status" hidden></p>
+    </div>
+
+    <section id="screen-menu" class="screen" hidden>
+      <div class="menu">
+        <header>
+          <h1>Nevasca</h1>
+          <p>Uma capivara, dois esquis e uma montanha que ronca.</p>
+        </header>
+        <div id="mode-list"></div>
+        <dl class="keys">
+          <div><dt>← →</dt><dd>virar</dd></div>
+          <div><dt>↓</dt><dd>apontar ladeira abaixo</dd></div>
+          <div><dt>↑</dt><dd>frear</dd></div>
+          <div><dt>Shift</dt><dd>turbo</dd></div>
+          <div><dt>Espaço</dt><dd>pular</dd></div>
+          <div><dt>No ar</dt><dd>← → gira, ↑ ↓ mortal, Espaço agarra</dd></div>
+          <div><dt>Mouse</dt><dd>aponta a direção; esquerdo pula, direito dá turbo</dd></div>
+          <div><dt>P · R · M</dt><dd>pausa, reinício, som</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="screen-loading" class="screen centred" hidden>
+      <div class="card" role="status">
+        <h2>Preparando a montanha</h2>
+        <label for="loading-progress">Esculpindo os personagens na neve…</label>
+        <progress id="loading-progress" max="1" value="0"></progress>
+      </div>
+    </section>
+
+    <section id="screen-pause" class="screen centred" hidden>
+      <div class="card">
+        <h2>Pausa</h2>
+        <button type="button" id="pause-resume">Continuar</button>
+        <button type="button" id="pause-restart">Reiniciar</button>
+        <button type="button" id="pause-quit">Encerrar descida</button>
+      </div>
+    </section>
+
+    <section id="screen-result" class="screen centred" hidden>
+      <div class="card">
+        <p id="result-mode"></p>
+        <h2 id="result-title"></h2>
+        <p id="result-detail"></p>
+        <p id="result-value"></p>
+        <dl id="result-stats"></dl>
+        <h3>Melhores marcas</h3>
+        <ol id="result-best"></ol>
+        <button type="button" id="result-restart">Descer de novo</button>
+        <button type="button" id="result-menu">Escolher outra pista</button>
+      </div>
+    </section>
+
+    <button type="button" id="mute" aria-pressed="false">Som ligado</button>
+    <p id="fatal" hidden>Não foi possível iniciar o 3D. Verifique se o WebGL está ativado no navegador.</p>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
